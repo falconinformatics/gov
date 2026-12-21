@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gov"
+version = "0.0.1"
+description = "Tools for preparing and statistically analysing publicly available government open data."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-TBD"
+authors = [
+    { name = "Zabiullah Khan" },
+    { name = "Syeda Zoya" },
+    { name = "Juveria Talha" },
+    { name = "Insiya Maryam" },
+    { name = "Raju Kumar Allam" },
+    { name = "Sasi Kumar A" },
+]
+maintainers = [{ name = "Falcon Informatics" }]
+keywords = ["open data", "government", "statistics", "demographics", "economics", "data analysis"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/falconinformatics/gov"
+Repository = "https://github.com/falconinformatics/gov"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gov = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
