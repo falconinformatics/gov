@@ -1,7 +1,7 @@
 name: Publish
 
-# Manual runs go to TestPyPI so a release can be rehearsed;
-# only a published GitHub release reaches the real PyPI.
+# Manual runs only test and build, as a dry run before releasing;
+# publishing to PyPI happens only for a published GitHub release.
 on:
   workflow_dispatch:
   release:
@@ -28,25 +28,6 @@ jobs:
           name: dist
           path: dist/
 
-  publish-testpypi:
-    if: github.event_name == 'workflow_dispatch'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/p/gov
-    permissions:
-      # Required for PyPI trusted publishing (OIDC); no API token is stored.
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          repository-url: https://test.pypi.org/legacy/
-
   publish-pypi:
     if: github.event_name == 'release'
     needs: build
@@ -55,6 +36,7 @@ jobs:
       name: pypi
       url: https://pypi.org/p/gov
     permissions:
+      # Required for PyPI trusted publishing (OIDC); no API token is stored.
       id-token: write
     steps:
       - uses: actions/download-artifact@v4
