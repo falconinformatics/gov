@@ -1,6 +1,6 @@
 # GOV – Python Library for Government Open Data Analysis
 
-GOV is an open-source Python library developed by Falcon Informatics to support the processing, exploration, and statistical analysis of publicly available government data.
+GOV is an open-source Python library developed by [Falcon Informatics](mailto:info@falconinformatics.com) to support the processing, exploration, and statistical analysis of publicly available government data.
 
 Government authorities and public institutions worldwide publish open datasets covering a wide range of subjects, including population demographics, economic indicators, public expenditure, education, healthcare, employment, transportation, infrastructure, and public administration. GOV aims to provide Python-based utilities that help developers, researchers, and data analysts work with these datasets in a structured and reproducible manner.
 
@@ -21,7 +21,7 @@ GOV is designed as a reusable Python toolkit that can be incorporated into data 
 The project encourages the practical reuse of publicly available government information and supports developers and researchers working towards more accessible, transparent, and data-driven analysis.
 
 Project: GOV  
-Developer: Falcon Informatics  
+Developer: [Falcon Informatics](mailto:info@falconinformatics.com)  
 Programming Language: Python  
 License: As specified in the project distribution  
 Distribution: Python Package Index (PyPI)  
@@ -37,4 +37,4 @@ This project is under active development by Falcon Informatics. Version 0.0.1 is
 
 Author: Zabiullah Khan, Syeda Zoya, Juveria Talha, Insiya Maryam, Raju Kumar Allam, Sasi Kumar A
 
-Maintainer: Falcon Informatics
+Maintainer: [Falcon Informatics](mailto:info@falconinformatics.com)

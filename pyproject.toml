@@ -17,7 +17,7 @@ authors = [
     { name = "Raju Kumar Allam" },
     { name = "Sasi Kumar A" },
 ]
-maintainers = [{ name = "Falcon Informatics" }]
+maintainers = [{ name = "Falcon Informatics", email = "info@falconinformatics.com" }]
 keywords = ["open data", "government", "statistics", "demographics", "economics", "data analysis"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
