@@ -1,24 +1,197 @@
 # GOV – Python Library for Government Open Data Analysis
 
-GOV is an open-source Python library developed by [Falcon Informatics](mailto:info@falconinformatics.com) to support the processing, exploration, and statistical analysis of publicly available government data.
+GOV is an open-source Python library developed by [Falcon Informatics](mailto:info@falconinformatics.com) to find, open, chart and analyse government open data from all over the world.
 
-Government authorities and public institutions worldwide publish open datasets covering a wide range of subjects, including population demographics, economic indicators, public expenditure, education, healthcare, employment, transportation, infrastructure, and public administration. GOV aims to provide Python-based utilities that help developers, researchers, and data analysts work with these datasets in a structured and reproducible manner.
+Government authorities and public institutions publish open datasets on population, the economy, public spending, education, health, employment, transport and much more, but each portal works differently. GOV brings them into one place. You can use it in two ways:
 
-The library focuses on simplifying common data analysis operations and supporting the transformation of publicly available information into meaningful statistical outputs.
+- **In the browser:** explore data by continent, country, state and city, see it as tables and charts, and work in Python notebooks.
+- **In Python:** search, load, clean, analyse and chart the same data from your own scripts.
 
-## Core Functional Areas
+## Get started
 
-- Government Open Data: Working with structured datasets published through government open data portals and public information repositories.
-- Data Preparation: Loading, inspecting, cleaning, transforming, and organising government datasets.
-- Statistical Analysis: Calculating descriptive statistics, distributions, percentages, ratios, and summary indicators.
-- Demographic Analysis: Examining population characteristics, household statistics, and demographic distributions.
-- Economic Data Analysis: Processing economic indicators, public expenditure figures, employment statistics, and related measurements.
-- Comparative Analysis: Supporting comparisons across geographical regions, reporting periods, and statistical categories.
-- Data Reporting: Generating structured statistical summaries for research, analysis, and reporting workflows.
+**1. Install GOV**
 
-GOV is designed as a reusable Python toolkit that can be incorporated into data analysis scripts, research projects, reporting applications, and larger data-processing pipelines.
+```
+pip install gov
+```
 
-The project encourages the practical reuse of publicly available government information and supports developers and researchers working towards more accessible, transparent, and data-driven analysis.
+**2. Start it**
+
+```
+python -m gov
+```
+
+Your browser opens with GOV running on your own computer. Notebooks are saved in the folder you start it from. Press `Ctrl+C` in the terminal to stop.
+
+| Command | What it does |
+|---|---|
+| `python -m gov` | Start GOV in this folder |
+| `python -m gov path/to/folder` | Keep notebooks in another folder |
+| `python -m gov --port 9000` | Use another port. The default is 8899, or the next free one |
+| `python -m gov --no-browser` | Print the address without opening the browser |
+| `python -m gov --version` | Show the version |
+
+GOV needs Python 3.9 or newer and an internet connection for live data. It installs no other packages. Old `.xls` files need one extra: `pip install "gov[xls]"`.
+
+## What you can do in the browser
+
+### Explore
+
+- Pick a continent, country, state or region, and city, from the world map or from lists.
+- Filter by source or by 14 categories: Economy, Finance & budget, Population, Health, Education, Environment & climate, Agriculture & food, Energy, Transport, Maps & places, Government & law, Jobs & income, Safety & crime, and Science & technology.
+- Search in your own words. GOV asks all the sources for that place at the same time.
+- Save datasets with the star to find them again.
+
+### Open a dataset
+
+- **Table:** sort, search and scroll through long tables, and download them as CSV.
+- **Chart:** line, bar, world map, scatter, histogram, box, donut, correlation and missing values. Save any chart as SVG.
+- **About:** publisher, licence, last update, files and a link to the original page.
+- For worldwide datasets, compare countries side by side or show a whole continent.
+
+GOV opens CSV, Excel, JSON and GeoJSON files, also inside ZIP files.
+
+### Work in notebooks
+
+- Write code and text cells, and see tables, charts and errors below each cell.
+- **Add data** searches for a dataset and writes the Python that loads it. **Open in notebook** does the same from a dataset's page.
+- Your work saves by itself in standard `.ipynb` files, which Jupyter and VS Code can open too.
+
+| Key | Action |
+|---|---|
+| `Shift` + `Enter` | Run the cell and go to the next |
+| `Ctrl` + `Enter` | Run the cell |
+| `Esc` / `Enter` | Stop / start typing in a cell |
+| `A` / `B` | Add a cell above / below |
+| `D` `D` | Delete the cell |
+| `Z` | Undo delete |
+| `M` / `Y` | Change to text / code |
+
+### Browse portals
+
+See every source GOV reads, plus a directory of other open data portals to visit.
+
+### Accounts are optional
+
+You can use everything as a guest. An account only keeps saved datasets apart for people who share a computer, and it stays on that computer.
+
+## How notebooks run
+
+GOV has its own small notebook engine, so Jupyter does not need to be installed.
+
+1. The first time you run a cell in a notebook, GOV starts a separate Python process for that notebook, in your notebook folder.
+2. Your code goes to that process, and its output comes back to the page as it appears.
+3. Variables stay in memory between cells until you restart or shut down the notebook, or stop GOV.
+
+It uses the same Python that GOV is installed in, so any package you install there, such as pandas, can be imported in a notebook. Your code runs on your computer with your own permissions, so only run notebooks you trust. Jupyter's `%` and `!` commands, `input()` and widgets are not supported.
+
+## Use it in Python
+
+### Find and load data
+
+```python
+import gov
+
+# Search every source for a place
+results = gov.search("literacy", country="India")
+print(results)
+
+# Load a dataset by its id
+population = gov.load("worldbank:SP.POP.TOTL", country=["India", "Kenya"])
+print(population.head())
+
+# Go down to a state or city
+gov.states("India")
+gov.cities("India", "Telangana")
+gov.search("water", country="India", state="Telangana", city="Hyderabad")
+```
+
+Every dataset has an id made of its source and its code there, such as `worldbank:SP.POP.TOTL`. Search results and the **About** tab show it.
+
+### Draw charts
+
+```python
+chart = gov.chart(population, "line", x="year", y="value", by="country")
+chart.save("population.svg")
+```
+
+Leave out the chart type or the columns and GOV picks sensible ones. The types are `line`, `bar`, `map`, `scatter`, `histogram`, `box`, `donut`, `heatmap` and `missing`. Use `size=(1000, 500)` to set the width and height.
+
+### Analyse
+
+```python
+india = population.where("country", "India")
+
+gov.describe(india.column("value"))                                       # count, mean, median, spread
+gov.aggregate(population, by="country", value="value", how="max")         # one number per country
+print(gov.report(population, ["value"]))                                  # a short text report
+gov.percent_change(1_000, 1_250)                                          # 25.0
+```
+
+| Task | Functions |
+|---|---|
+| Find and open | `search`, `load`, `info`, `sources`, `read_csv` |
+| Places | `countries`, `states`, `cities` |
+| Clean | `to_numeric`, `parse_number`, `drop_missing`, `is_missing` |
+| Statistics | `describe`, `frequency`, `distribution`, `percentage`, `ratio`, `percent_change` |
+| Compare | `aggregate`, `change_between`, `rank` |
+| Indicators | `rate_per`, `per_capita`, `dependency_ratio`, `sex_ratio`, `average_household_size`, `unemployment_rate`, `cagr` |
+| Report | `summarize`, `format_summary`, `report` |
+| Chart | `chart` |
+
+Tables are `Dataset` objects with `head`, `select`, `filter`, `where`, `column` and `with_column`. Use Python's `help()` for the details, for example `help(gov.load)`.
+
+## Data sources
+
+GOV reads 77 sources:
+
+- **International:** World Bank, Our World in Data, World Health Organization, International Monetary Fund, United Nations SDG, UNESCO, International Labour Organization, Eurostat, European Data Portal, Humanitarian Data Exchange, openAFRICA, Inter-American Development Bank and ArcGIS Hub.
+- **National, state and city portals** in 35 countries, including India, the United States, the United Kingdom, Canada, France, Germany, Italy, Japan, Brazil, Australia, Pakistan and Qatar.
+
+International sources cover almost every country, so there is data even where a country has no portal in GOV yet.
+
+### How GOV gets the data
+
+GOV comes with a list of about 46,000 indicators from seven international agencies, so those searches are fast. Other sources are searched live. When you open a dataset, GOV asks the publisher's API or downloads the published file, turns it into a table on your computer and keeps a copy for a while, so opening it again is quick. Nothing passes through a Falcon Informatics server.
+
+### Good to know
+
+- data.gov.in needs a free API key to open files. Add it from the account menu, or with `gov.set_key("data_gov_in", "...")`.
+- Files over 150 MB are not opened. Long tables stop at 300,000 rows, or 50,000 on some portals, and GOV tells you when that happens.
+- Some portals do not let programs download their files, and any portal can be down. GOV says so and links to the original page.
+- Each dataset keeps its own licence. Check it before you publish results.
+
+Place names come from [GeoNames](https://www.geonames.org) (CC BY 4.0), the map from [Natural Earth](https://www.naturalearthdata.com) (public domain) and the portal directory from [dataportals.org](https://dataportals.org).
+
+## Privacy and safety
+
+- The server only answers on your own computer, through the private address printed in the terminal.
+- Sources receive only what is needed to answer you: search words, a place or a dataset id. Your account, notebooks and saved list are never sent.
+- Passwords are stored as salted hashes. API keys are kept in a file on your computer and sent only to the portal they belong to.
+- Accounts, keys and downloaded copies are in your user data folder. Set `GOV_HOME` to use another folder.
+
+## Who it is for
+
+- **Researchers and students** who need public figures with a clear source.
+- **Data analysts and journalists** who compare places, years and subjects.
+- **Developers** who want government data in scripts, reports and data pipelines.
+
+## Develop
+
+```
+git clone https://github.com/falconinformatics/gov.git
+cd gov
+pip install -e ".[dev]"
+pytest
+```
+
+| Script | What it does |
+|---|---|
+| `python tools/dev_server.py` | Runs GOV with throwaway settings |
+| `python tools/check_sources.py` | Asks every live source for data |
+| `python tools/build_data.py` | Rebuilds the bundled places, map and indicators |
+
+## Project
 
 Project: GOV  
 Developer: [Falcon Informatics](mailto:info@falconinformatics.com)  
@@ -29,12 +202,8 @@ Category: Open Government Data and Statistical Analysis
 
 GOV is an independent software project and is not affiliated with, endorsed by, or officially connected to any government authority.
 
-## Project status
-
-This project is under active development by Falcon Informatics. Version 0.0.1 is the first public release, and more features are planned for upcoming releases.
-
 ## Credits
 
-Author: Zabiullah Khan, Syeda Zoya, Juveria Talha, Insiya Maryam, Raju Kumar Allam, Sasi Kumar A
+Author: Zabiullah Khan, Insiya Maryam, Juveria Talha, Syeda Zoya, Raju Kumar Allam, Sasi Kumar A
 
 Maintainer: [Falcon Informatics](mailto:info@falconinformatics.com)

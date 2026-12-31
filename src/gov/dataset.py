@@ -53,6 +53,13 @@ class Dataset:
     def __repr__(self) -> str:
         return f"Dataset({len(self)} rows, columns={list(self._columns)})"
 
+    def _repr_mimebundle_(self, include: object = None, exclude: object = None) -> Dict[str, object]:
+        """Show as a table in gov and Jupyter notebooks."""
+        from .display import PREVIEW_ROWS, table_bundle
+
+        total = max(len(self), getattr(self, "total_rows", 0))
+        return table_bundle(self._columns, self._rows[:PREVIEW_ROWS], total, repr(self))
+
     def column(self, name: str) -> List[Value]:
         """Return every value of one column, in row order."""
         index = self._index(name)

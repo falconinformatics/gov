@@ -4,23 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gov"
-version = "0.0.1"
-description = "Tools for preparing and statistically analysing publicly available government open data."
+dynamic = ["version"]
+description = "Find, open, chart and analyse government open data from every country, in a notebook that runs on your own computer."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "LicenseRef-TBD"
 authors = [
     { name = "Zabiullah Khan" },
-    { name = "Syeda Zoya" },
-    { name = "Juveria Talha" },
     { name = "Insiya Maryam" },
+    { name = "Juveria Talha" },
+    { name = "Syeda Zoya" },
     { name = "Raju Kumar Allam" },
     { name = "Sasi Kumar A" },
 ]
 maintainers = [{ name = "Falcon Informatics", email = "info@falconinformatics.com" }]
-keywords = ["open data", "government", "statistics", "demographics", "economics", "data analysis"]
+keywords = ["open data", "datasets", "notebook", "charts", "world bank", "government", "statistics", "demographics", "economics", "data analysis"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
@@ -30,15 +31,24 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+xls = ["xlrd>=2.0.1"]
+dev = ["pytest>=7", "xlrd>=2.0.1"]
+
 [project.urls]
 Homepage = "https://github.com/falconinformatics/gov"
 Repository = "https://github.com/falconinformatics/gov"
+
+[tool.setuptools.dynamic]
+version = { attr = "gov.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 gov = ["py.typed"]
+"gov.data" = ["*.json", "*.gz"]
+"gov.server" = ["static/*", "static/*/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
