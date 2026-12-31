@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "Find, open, chart and analyse government open data from every country, in a notebook that runs on your own computer."
 readme = "README.md"
 requires-python = ">=3.9"
-license = "LicenseRef-TBD"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "src/gov/server/static/fonts/OFL.txt"]
 authors = [
     { name = "Zabiullah Khan" },
     { name = "Insiya Maryam" },
@@ -25,7 +26,12 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Typing :: Typed",
 ]
@@ -36,8 +42,13 @@ xls = ["xlrd>=2.0.1"]
 dev = ["pytest>=7", "xlrd>=2.0.1"]
 
 [project.urls]
-Homepage = "https://github.com/falconinformatics/gov"
-Repository = "https://github.com/falconinformatics/gov"
+Homepage = "https://falconinformatics.com"
+Documentation = "https://github.com/falconinformatics/gov#readme"
+"Source code" = "https://github.com/falconinformatics/gov"
+"Report an issue" = "https://github.com/falconinformatics/gov/issues"
+License = "https://github.com/falconinformatics/gov/blob/main/LICENSE"
+Security = "https://github.com/falconinformatics/gov/blob/main/SECURITY.md"
+Credits = "https://github.com/falconinformatics/gov#credits"
 
 [tool.setuptools.dynamic]
 version = { attr = "gov.__version__" }

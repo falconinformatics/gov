@@ -169,6 +169,7 @@ Place names come from [GeoNames](https://www.geonames.org) (CC BY 4.0), the map 
 - Sources receive only what is needed to answer you: search words, a place or a dataset id. Your account, notebooks and saved list are never sent.
 - Passwords are stored as salted hashes. API keys are kept in a file on your computer and sent only to the portal they belong to.
 - Accounts, keys and downloaded copies are in your user data folder. Set `GOV_HOME` to use another folder.
+- Found a security problem? Email [info@falconinformatics.com](mailto:info@falconinformatics.com) instead of opening a public issue.
 
 ## Who it is for
 
@@ -194,13 +195,20 @@ pytest
 ## Project
 
 Project: GOV  
+Website: [falconinformatics.com](https://falconinformatics.com)  
 Developer: [Falcon Informatics](mailto:info@falconinformatics.com)  
-Programming Language: Python  
-License: As specified in the project distribution  
+Programming Language: Python 3.9 or newer  
+License: [GPL-3.0-only](https://github.com/falconinformatics/gov/blob/main/LICENSE)  
 Distribution: Python Package Index (PyPI)  
 Category: Open Government Data and Statistical Analysis
 
 GOV is an independent software project and is not affiliated with, endorsed by, or officially connected to any government authority.
+
+## Licence
+
+GOV is free software released under the [GNU General Public License v3.0 (GPL-3.0-only)](https://github.com/falconinformatics/gov/blob/main/LICENSE). The licence text is also installed with the package.
+
+The data you open with GOV is not covered by this licence. Each dataset keeps its publisher's own licence.
 
 ## Credits
 
