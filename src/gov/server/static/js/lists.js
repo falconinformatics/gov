@@ -33,7 +33,7 @@ export function saved(page) {
 export async function portals(page) {
   const box = h("div", loading("Loading the directory"));
   const find = h("input", { type: "search", placeholder: "Find a country, city or portal", "aria-label": "Find a portal" });
-  page.replaceChildren(h("div.sheet", h("header.sheet-head", h("div", h("h1", "Portals"), h("p.muted", `${app.sources.length} sources open inside GOV. The directory below lists more to visit.`)), find), box));
+  page.replaceChildren(h("div.sheet", h("header.sheet-head", h("div", h("h1", "Portals"), h("p.muted", `${app.sources.length} sources open inside gov. The directory below lists more to visit.`)), find), box));
   let others = [];
   const iso2 = {};
   const regionNames = new Intl.DisplayNames(["en"], { type: "region" });

@@ -1,4 +1,4 @@
-"""Start GOV with `python -m gov`."""
+"""Start gov with `python -m gov`."""
 
 import sys
 

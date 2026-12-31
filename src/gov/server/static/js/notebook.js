@@ -5,7 +5,7 @@ import { markdown } from "./markdown.js";
 import { output } from "./output.js";
 import { highlight } from "./python.js";
 import { Search, resultRow } from "./results.js";
-import { app, link } from "./state.js";
+import { app, link, readAddress } from "./state.js";
 
 let open = null;
 
@@ -22,9 +22,10 @@ export async function notebook(page, params) {
   page.replaceChildren(loading("Opening the notebook"));
   try {
     const file = await get("notebook", { name: params.name });
-    if (location.hash !== link("/notebook", params)) return;
+    const now = readAddress(); // the same address can be written in more than one way
+    if (now.path !== "/notebook" || now.params.name !== params.name) return;
     open = new Notebook(page, file);
-    document.title = `${file.name.replace(/\.ipynb$/, "")} - GOV`;
+    document.title = `${file.name.replace(/\.ipynb$/, "")} - gov`;
     if (params.run === "all") {
       history.replaceState(null, "", link("/notebook", { name: file.name }));
       open.runAll();
@@ -104,7 +105,7 @@ class Cell {
         this.later ||= requestAnimationFrame(() => { this.later = null; this.paintOutputs(); });
       });
     } catch (error) {
-      this.outputs.push({ output_type: "error", ename: "GOV", evalue: error.message, traceback: [] });
+      this.outputs.push({ output_type: "error", ename: "gov", evalue: error.message, traceback: [] });
     }
     for (const o of this.outputs) if (o.output_type === "execute_result") o.execution_count = this.count;
     this.running = false;
@@ -199,7 +200,7 @@ class Notebook {
       if (this.dirty) await this.save();
       this.name = (await post("notebook/rename", { name: this.name, to: wanted })).name;
       history.replaceState(null, "", link("/notebook", { name: this.name }));
-      document.title = `${this.stem} - GOV`;
+      document.title = `${this.stem} - gov`;
     } catch (error) { toast(error.message, "error"); }
     this.title.value = this.stem;
   }

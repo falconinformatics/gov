@@ -9,7 +9,7 @@ async function open(url, options) {
     response = await fetch(url, options);
   } catch (error) {
     if (error.name === "AbortError") throw error;
-    throw new ApiError({ error: "GOV has stopped. Type gov in the terminal to start it again." });
+    throw new ApiError({ error: "gov has stopped. Run python -m gov in the terminal to start it again." });
   }
   if (!response.ok) throw new ApiError(await response.json().catch(() => ({ error: `Error ${response.status}` })));
   return response;

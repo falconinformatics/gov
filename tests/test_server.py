@@ -98,7 +98,7 @@ class TestAccess:
         response, body = client.ask("GET", "/")
         assert response.status == 200 and b"/js/main.js" in body
         assert "script-src 'self'" in response.headers["Content-Security-Policy"]
-        for path in ("/app.css", "/js/main.js", "/js/notebook.js", "/fonts/inter-latin.woff2", "/img/falcon.png", "/world.json"):
+        for path in ("/app.css", "/js/main.js", "/js/notebook.js", "/fonts/inter-latin.woff2", "/img/falcon.png", "/img/gov.svg", "/world.json"):
             assert client.ask("GET", path)[0].status == 200
 
 

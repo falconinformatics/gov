@@ -1,4 +1,4 @@
-"""GOV: find, open, chart and analyse government open data from anywhere in the world."""
+"""gov: find, open, chart and analyse government open data from anywhere in the world."""
 
 from .catalog import OpenDataset, SearchResults, info, load, search, sources
 from .charts import Chart, chart

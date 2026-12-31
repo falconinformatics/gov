@@ -248,7 +248,7 @@ def serve(folder: Union[str, Path] = ".", port: int = 8899, open_browser: bool =
     if not folder.is_dir():
         raise GovError(f"There is no folder called {folder}.")
     server = GovServer(_free_port(port), folder)
-    print(f"\n  GOV is running at {server.private_address}\n  Notebooks are saved in {server.folder.folder}\n  Press Ctrl+C to stop.\n", flush=True)
+    print(f"\n  gov is running at {server.private_address}\n  Notebooks are saved in {server.folder.folder}\n  Press Ctrl+C to stop.\n", flush=True)
     if open_browser:
         threading.Thread(target=webbrowser.open, args=(server.private_address,), daemon=True).start()
     try:

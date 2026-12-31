@@ -6,7 +6,7 @@ import { app, setAccount } from "./state.js";
 export function accountDialog(welcome = false) {
   let creating = false;
   const box = h("div");
-  const window_ = dialog(welcome ? "Welcome to GOV" : "Your account", box);
+  const window_ = dialog(welcome ? "Welcome to gov" : "Your account", box);
   const paint = () => {
     const name = h("input", { autocomplete: "username", required: true, minlength: 2, maxlength: 40 });
     const password = h("input", { type: "password", autocomplete: creating ? "new-password" : "current-password", required: true, minlength: creating ? 8 : 1 });

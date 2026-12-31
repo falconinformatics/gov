@@ -16,13 +16,13 @@ function paintBar() {
   const { path } = readAddress();
   const menu = h("div.menu", { hidden: true },
     app.user ? [h("p", "Signed in as ", h("b", app.user)), h("button", { onclick: signOut }, "Sign out")] : h("button", { onclick: () => accountDialog() }, icon("user", 16), "Sign in or create account"),
-    h("button", { onclick: () => askForKey("data_gov_in") }, icon("key", 16), "Key for data.gov.in"), h("p.muted", `GOV ${app.version}`), h("a", { href: "https://falconinformatics.com", target: "_blank", rel: "noreferrer noopener" }, "Falcon Informatics"));
+    h("button", { onclick: () => askForKey("data_gov_in") }, icon("key", 16), "Key for data.gov.in"), h("p.muted", `gov ${app.version}`), h("a", { href: "https://falconinformatics.com", target: "_blank", rel: "noreferrer noopener" }, "Falcon Informatics"));
   const button = h("button.account", { "aria-haspopup": "true", "aria-expanded": "false" }, icon("user"), h("span", app.user || "Guest"), icon("down", 14));
   const toggle = (open) => { menu.hidden = !open; button.setAttribute("aria-expanded", open); };
   button.onclick = (event) => { event.stopPropagation(); toggle(menu.hidden); };
   document.onclick = () => toggle(false);
   menu.onkeydown = button.onkeydown = (event) => { if (event.key === "Escape" && !menu.hidden) { toggle(false); button.focus(); } };
-  document.getElementById("bar").replaceChildren(h("a.brand", { href: "#/" }, "GOV"),
+  document.getElementById("bar").replaceChildren(h("a.brand", { href: "#/" }, h("img", { src: "/img/gov.svg", alt: "gov", height: 25 })),
     h("nav", { "aria-label": "Main" }, TABS.map(([to, name, sign]) => h("a", { href: `#${to}`, "aria-current": (OWNER[path] || path) === to ? "page" : null }, icon(sign, 17), h("span", name)))), h("div.account-box", button, menu));
 }
 
@@ -43,7 +43,7 @@ async function show() {
   page.className = path === "/notebook" ? "fixed" : "";
   paintBar();
   const tab = TABS.find(([to]) => to === path);
-  document.title = tab && path !== "/" ? `${tab[1]} - GOV` : "GOV";
+  document.title = tab && path !== "/" ? `${tab[1]} - gov` : "gov";
   await (PAGES[path] || explore)(page, params);
 }
 
@@ -52,7 +52,7 @@ async function begin() {
   try {
     setStart(await get("start"));
   } catch (error) {
-    document.getElementById("page").replaceChildren(h("div.empty", icon("warn", 26), h("h2", "GOV did not start"), h("p", error.message)));
+    document.getElementById("page").replaceChildren(h("div.empty", icon("warn", 26), h("h2", "gov did not start"), h("p", error.message)));
     return;
   }
   onAccount(() => { paintBar(); if (readAddress().path === "/saved") show(); });

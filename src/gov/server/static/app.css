@@ -1,5 +1,5 @@
-@font-face { font-family: "Inter GOV"; src: url("/fonts/inter-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Inter GOV"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter gov"; src: url("/fonts/inter-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter gov"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --blue: #2D76AB; --blue-hover: #256593; --blue-down: #1D5279; --yellow: #FCE35A;
   --navy: #12304A; --navy-light: #21496A;
@@ -7,7 +7,7 @@
   --line: #DCE4EB; --line-strong: #BCC9D4;
   --ink: #1B2B38; --muted: #566878; --faint: #8E9CA8;
   --warn: #8F5B00; --warn-soft: #FEF7E1; --bad: #B3261E; --bad-soft: #FCEEED;
-  --sans: "Inter GOV", "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  --sans: "Inter gov", "Segoe UI", "Nirmala UI", system-ui, sans-serif;
   --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
   --shadow: 0 1px 2px rgb(18 48 74 / .06);
   /* Type scale: small print, labels, body, lead, section, page */

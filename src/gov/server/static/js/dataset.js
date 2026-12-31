@@ -30,7 +30,7 @@ export async function dataset(page, params) {
     page.replaceChildren(h("div.dataset", back, failure(problem, null, () => dataset(page, params))));
     return;
   }
-  document.title = `${info.title} - GOV`;
+  document.title = `${info.title} - gov`;
   const move = (changes) => adjust("/dataset", { ...params, ...changes });
   const body = h("div.dataset-body");
   const views = { table: () => tablePane(table, query), chart: () => chartPane(table, query, info), about: () => aboutPane(info, table) };
