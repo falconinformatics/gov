@@ -46,6 +46,18 @@ gov needs Python 3.9 or newer and an internet connection for live data. It insta
 - Search in your own words. gov asks all the sources for that place at the same time.
 - Save datasets with the star to find them again.
 
+**Search by words and category**
+
+![Search results for renewable energy in the Energy category](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/search.png)
+
+**Go down to a state and city**
+
+![Datasets for New York City, with the state and city filters](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/city.png)
+
+**Keep a list of saved datasets**
+
+![The Saved page with four education datasets](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/saved.png)
+
 ### Open a dataset
 
 - **Table:** sort, search and scroll through long tables, and download them as CSV.
@@ -57,9 +69,20 @@ gov opens CSV, Excel, JSON and GeoJSON files, also inside ZIP files.
 
 ![Population of Brazil, India and the United States as a table](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/table.png)
 
-![GDP per capita of Brazil, China, India and South Africa as a line chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart.png)
+#### Charts
+
+**World map: life expectancy by country**
 
 ![Life expectancy by country on a world map](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/map.png)
+
+Select a chart to see it full size.
+
+| | |
+|---|---|
+| **Line: GDP per capita**<br>[![GDP per capita of Brazil, China, India and South Africa as a line chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart.png) | **Line: solar electricity**<br>[![Solar electricity generation of five countries as a line chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-solar.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-solar.png) |
+| **Scatter: life expectancy and GDP**<br>[![Life expectancy against GDP per capita as a scatter chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-scatter.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-scatter.png) | **Bar: CO2 emissions per person**<br>[![CO2 emissions per person in eight countries as a bar chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-bar.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-bar.png) |
+| **Donut: share of population**<br>[![Population of seven countries as a donut chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-donut.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-donut.png) | **Correlation: electricity sources**<br>[![Correlation between sources of electricity as a heatmap](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-correlation.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-correlation.png) |
+| **Box: spread of life expectancy**<br>[![Life expectancy in seven countries as a box chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-box.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-box.png) | **Histogram: life expectancy**<br>[![Life expectancy worldwide as a histogram](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-histogram.png)](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/chart-histogram.png) |
 
 ### Work in notebooks
 
@@ -79,9 +102,15 @@ gov opens CSV, Excel, JSON and GeoJSON files, also inside ZIP files.
 
 ![A notebook that loads life expectancy data and draws a line chart](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/notebook.png)
 
+**Add data** opens beside the notebook:
+
+![The Add data panel open beside a notebook](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/add-data.png)
+
 ### Browse portals
 
 See every source gov reads, plus a directory of other open data portals to visit.
+
+![The Portals page with international sources](https://raw.githubusercontent.com/falconinformatics/gov/main/docs/images/portals.png)
 
 ### Accounts are optional
 
